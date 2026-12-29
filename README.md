@@ -37,3 +37,7 @@ The agent initiates a WebSocket connection to 127.0.0.1:47322/agent and reads th
 ## Scope
 
 Android first. iPhone support, remote enrollment and WebRTC are future work. Report issues with synthetic reproduction steps. Do not use this project for artificial engagement or evasion of platform safeguards.
+
+## License
+
+OrbitTroupe Agent is free software licensed under the [GNU General Public License, version 3 only](LICENSE) (SPDX identifier `GPL-3.0-only`). This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY. See the license for the full terms. Third-party dependencies retain their respective licenses.
