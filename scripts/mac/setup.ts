@@ -39,8 +39,19 @@ function unload() {
     if (loaded(job.label)) execFileSync(launchctl, ['bootout', gui + '/' + job.label], options)
   }
 }
-function load() {
-  for (const job of plan) execFileSync(launchctl, ['bootstrap', gui, job.path], options)
+async function load() {
+  // launchd may still be releasing a booted-out service when an upgrade starts.
+  for (const job of plan) {
+    for (let attempt = 0; ; attempt++) {
+      try {
+        execFileSync(launchctl, ['bootstrap', gui, job.path], options)
+        break
+      } catch (error) {
+        if (attempt >= 7) throw error
+        await delay(500)
+      }
+    }
+  }
 }
 async function healthy() {
   try {
@@ -98,10 +109,17 @@ async function main() {
   try {
     renameSync(join(staging, 'runtime'), runtime)
     for (const job of plan) writeFileSync(job.path, job.xml, { mode: 0o600 })
-    load()
+    await load()
     for (let i = 0; i < 60; i++) {
       if ((await healthy()) && loaded(plan[1].label)) {
         rmSync(staging, { recursive: true, force: true })
+        writeFileSync(
+          join(root, 'Setup.txt'),
+          'OrbitTroupe installed. Both login jobs registered. Open ' +
+            origin +
+            ' to view the dashboard.\n',
+          { mode: 0o600 },
+        )
         execFileSync('/usr/bin/open', [origin], options)
         return
       }
@@ -119,7 +137,7 @@ async function main() {
     }
     if (installed) {
       renameSync(backup, runtime)
-      if (previous.every(Boolean)) load()
+      if (previous.every(Boolean)) await load()
     }
     rmSync(staging, { recursive: true, force: true })
     throw error

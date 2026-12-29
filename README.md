@@ -1,6 +1,6 @@
 # OrbitTroupe Agent
 
-The local Android client for OrbitTroupe. Inspect, build and compare the agent without access to the dashboard, API or a private npm registry. This preview works with the local OrbitTroupe server only. It does not connect to a hosted service.
+The Android client for OrbitTroupe fleet operators. The planned hosted service runs agents on OrbitTroupe-owned computers connected to OrbitTroupe-owned phones. Customers use a browser and need no local install or phone. Inspect, build and compare the agent without access to the dashboard, API or a private npm registry. This preview works with the local OrbitTroupe server only. It does not connect to a hosted service.
 
 ## Build and verify
 
