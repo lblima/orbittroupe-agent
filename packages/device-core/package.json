@@ -1,0 +1,11 @@
+{
+  "name": "@orbit/device-core",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {},
+  "dependencies": {
+    "@orbit/shared": "workspace:*"
+  },
+  "devDependencies": {}
+}
